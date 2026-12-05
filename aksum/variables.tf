@@ -53,7 +53,7 @@ variable "has_backup" {
 }
 
 variable "dns_cnames" {
-  default = ["hermes"]
+  default = ["hermes", "apollo"]
 }
 
 variable "description" {
