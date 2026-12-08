@@ -18,6 +18,14 @@ data "terraform_remote_state" "base" {
   }
 }
 
+data "terraform_remote_state" "chiro" {
+  backend = "s3"
+  config = {
+    bucket = "openmrs-terraform-state-files"
+    key    = "chiro.tfstate"
+  }
+}
+
 locals {
   # Every IPv4 range except 10.0.0.0/8, which contains the project private subnet
   egress_cidrs = [
@@ -95,5 +103,15 @@ resource "openstack_networking_secgroup_rule_v2" "aksum_dns" {
   port_range_min    = 53
   port_range_max    = 53
   remote_ip_prefix  = "${local.private_dns_ip}/32"
+  security_group_id = openstack_networking_secgroup_v2.aksum_isolated.id
+}
+
+resource "openstack_networking_secgroup_rule_v2" "aksum_acme_dns" {
+  direction         = "egress"
+  ethertype         = "IPv4"
+  protocol          = "tcp"
+  port_range_min    = 8080
+  port_range_max    = 8080
+  remote_ip_prefix  = "${data.terraform_remote_state.chiro.outputs.private_ip_address}/32"
   security_group_id = openstack_networking_secgroup_v2.aksum_isolated.id
 }
