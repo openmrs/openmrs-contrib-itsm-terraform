@@ -56,6 +56,18 @@ variable "dns_cnames" {
   default = ["hermes", "apollo"]
 }
 
+variable "acme_challenge_cnames" {
+  default = {
+    "aksum"         = "bf620dac-b435-40c0-9abc-e405da6794ea.acme.openmrs.org"
+    "apollo"        = "603843f2-4ff1-4113-9d3f-2fd3e4e48b48.acme.openmrs.org"
+    "hermes"        = "17ebd274-8646-4e81-a080-22102b958029.acme.openmrs.org"
+  }
+}
+
+variable "cf_proxied_cnames" {
+  default = ["apollo", "hermes"]
+}
+
 variable "description" {
   default = "Hermes Agent host for OpenMRS"
 }
